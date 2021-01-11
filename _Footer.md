@@ -1,0 +1,1 @@
+definition of harmonic sampled from wikipedia article https://en.wikipedia.org/wiki/Harmonic#:~:text=In%20music%2C%20harmonics%20are%20used,%22glassy%22%2C%20pure%20tone.
