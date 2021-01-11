@@ -17,7 +17,7 @@
 
 + has_one main_feed
 + has_one watchlist_feed
-+ has_one shop
++ has_one shop (shop_id)
 
 ## For sale post table
 
@@ -28,7 +28,6 @@
 | description | text     |                               |
 | offer_id    | integer  | not null, index, foreign key  |
 | watcher_id  | integer  | not null, index, foreign key  |
-| messager_id | integer  | not null, index, foreign key  |
 | seller_id   | integer  | not null, index, foreign key  |
 | created_at  | datetime | not null                      |
 | updated_at  | datetime | not null                      |
@@ -38,10 +37,9 @@
 + index on Name
 + uniqueness: Name
 
-+ has_many offers
-+ has_many watchers
-+ has_many messages
-+ has_one seller
++ has_many offers (offer_id)
++ has_many watchers (watcher_id, user)
++ has_one seller (seller_id, user)
 
 ## Shop table
 
@@ -49,13 +47,48 @@
 |-----------------|----------|-------------------------------|
 | Name            | string   | not null, unique: true, index |
 | for_sale_post_id| integer  | not null, index, foreign key  |
-| reviewer_id     | integer  | not null, index, foreign key  |
+| review_id       | integer  | not null, index, foreign key  |
+| message_id      | integer  | not null, index, foreign key  |
 | created_at      | datetime | not null                      |
 | updated_at      | datetime | not null                      |
 
 + index on Name
 + unqieness: Name
 
-+ has_many for_sale_posts
-+ has_many reviews
++ has_many for_sale_posts (for_sale_post_id, for sale post)
++ has_many reviews (review_id, review)
++ has_many messages (message_id, message)
 
+## Offers table
+
+| column name      | datatype | validation                   |
+|------------------|----------|------------------------------|
+| price            | integer  | not null                     |
+| for_sale_post_id | integer  | not null, index, foreign key |
+| created_at       | datetime | not null                     |
+| updated_at       | datetime | not null                     |
+
++ 
+
+## messages table
+
+| column name      | datatype | validation                   |
+|------------------|----------|------------------------------|
+| title            | string   | not null, index              |
+| message          | text     | not null                     |
+| for_sale_post_id | integer  | not null, index, foreign key |
+| created_at       | datetime | not null                     |
+| updated_at       | datetime | not null                     |
+
++ 
+
+## reviews table
+
+| column name      | datatype | validation                   |
+|------------------|----------|------------------------------|
+| title            | string   | not null, index              |
+| message          | text     | not null                     |
+| for_sale_post_id | integer  | not null, index, foreign key |
+| review_id        | integer  | not null, index, foreign key  |
+| created_at       | datetime | not null                     |
+| updated_at       | datetime | not null                     |
