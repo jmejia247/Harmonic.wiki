@@ -16,7 +16,16 @@
     + both will have access to recently viewed as well as filter searches
 
 3. For sale posts
-    + Create for sale post of any type of gear that includes the name of the item being sold along with pictures, price, description, 3 buttons that allow user to add to cart, make an offer (if logged in), add to watch list (if logged in), then an area with the name and rating of the seller as well as a button to message the seller 
+    + Create for sale post of any type of gear that includes:
+        - the name of the item being sold along with 
+        - pictures 
+        - price 
+        - description 
+        - button to make an offer (if logged in) 
+        - button to add to watch list (if logged in)
+        - name of the seller
+        - rating of the seller
+        - button to message the seller 
     + Read, any user can see the for sale posts even if they are not logged in 
     + Update any component of the for sale post, except for the sellers name and reviews
     + Delete any for sale post
