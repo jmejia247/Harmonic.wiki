@@ -1,6 +1,6 @@
 
 ***
-'In music, harmonics are used on a string instruments and wind instruments as way of producing sound on the instrument' but for our purpose, Harmonics (a Reverb clone) is a way of producing a safe and protected environment for musicians to find the equipment they need or want to make the music they desire.
+["In music, harmonics are used on a string instruments and wind instruments as way of producing sound on the instrument"](https://en.wikipedia.org/wiki/Harmonic#:~:text=In%20music%2C%20harmonics%20are%20used,%22glassy%22%2C%20pure%20tone.) but for our purpose, Harmonics (a Reverb clone) is a way of producing a safe and protected environment for musicians to find the equipment they need or want to make the music they desire.
 ***
 
 1. Hosting on Heroku (1/19/2021)
