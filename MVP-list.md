@@ -23,10 +23,24 @@
     + has a counter below offer/watch list button showing how many users have made an offer/ have that gear in their watch list
 
 4. main feed 
-    + this is the main display of all gear for sale on the website, can be filtered to show only types of gear the user is interested in, specific filters such as but not limited to categories, brands, year, condition, price, seller location.
+    + this is the main display of all gear for sale on the website, can be filtered to show only types of gear the user is interested in 
+    + specific filters such as but not limited to: 
+        - categories 
+        - brands 
+        - year 
+        - condition 
+        - price 
+        - seller location.
 
 5. watching button/ watching list
     + this area is where for sale post the user is highly interested in go, on the for sale page there is a button that allows the user to save to this list. this list is separate from the main feed. 
+    + from the watch list a user can (when logged in) 
+        - see the listing (picture and link to listing in name)
+        - remove from watch list
+        - add to cart
+        - make an offer
+        - see if the price has dropped/increased/
+        - see if listing has ended/sold
 
 6. Users shop
     + only allowed to have own shop when logged in 
