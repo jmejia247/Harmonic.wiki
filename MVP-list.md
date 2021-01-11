@@ -13,7 +13,7 @@
     + When user is logged in they can access their 'Shop', make a for sale post, edit for sale post, destroy for 
       sale post, alter their feed of main page, add for sale item to watch list
     + While user is logged out, they cannot make a purchase (guest account?), cannot add items to watch list, cannot make a for sale post, 
-    + both will have access to recently viewed
+    + both will have access to recently viewed as well as filter searches
 
 3. For sale posts
     + Create for sale post of any type of gear that includes the name of the item being sold along with pictures, price, description, 3 buttons that allow user to add to cart, make an offer (if logged in), add to watch list (if logged in), then an area with the name and rating of the seller as well as a button to message the seller 
