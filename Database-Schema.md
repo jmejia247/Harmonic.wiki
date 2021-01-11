@@ -26,13 +26,15 @@
 | Name        | string   | not null, unique: true, index |
 | price       | integer  | not null                      |
 | description | text     |                               |
+| offers      | boolean  | not null                      |
 | offer_id    | integer  | not null, index, foreign key  |
 | watcher_id  | integer  | not null, index, foreign key  |
 | seller_id   | integer  | not null, index, foreign key  |
 | created_at  | datetime | not null                      |
 | updated_at  | datetime | not null                      |
 
-+ will have photos
++ will have photos (frontend)
++ accepting offers? (offers boolean)
 
 + index on Name
 + uniqueness: Name
