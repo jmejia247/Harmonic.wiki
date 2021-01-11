@@ -17,7 +17,7 @@
 
 + has_one main_feed
 + has_one watchlist_feed
-+ has_one shop (shop_id)
++ has_one shop (shop_id, shop)
 
 ## For sale post table
 
