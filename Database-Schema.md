@@ -89,6 +89,20 @@
 | title            | string   | not null, index              |
 | message          | text     | not null                     |
 | for_sale_post_id | integer  | not null, index, foreign key |
-| review_id        | integer  | not null, index, foreign key  |
+| review_id        | integer  | not null, index, foreign key |
 | created_at       | datetime | not null                     |
 | updated_at       | datetime | not null                     |
+
+## cart table 
+
+| column name      | datatype | validation                   |
+|------------------|----------|------------------------------|
+| item_id          | integer  | not null, index, foreign key |
+| buyer_id         | integer  | not null, index, foreign key |
+| created_at       | datetime | not null                     |
+| updated_at       | datetime | not null                     |
+
++ index on item_id, buyer_id
+
++ has_many items (item_id, for sale posts)
++ has_one buyer (buyer_id, user)
