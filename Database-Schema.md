@@ -8,13 +8,15 @@
 | username        | string   | not null, unique: true, index |
 | password_digest | string   | not null                      |
 | session_token   | string   | not null, unique: true, index |
+| for_sale_post_id| integer  | not null, index, foreign key  |
 | shop_id         | integer  | not null, index, foreign key  |
 | created_at      | datetime | not null                      |
 | updated_at      | datetime | not null                      |
 
-+ index on: email, username, session_token
++ index on: email, username, session_token, for_sale_post_id, shop_id
 + uniqueness: email, username, session_token
 
++ has_many items for sale (for_sale_post_id, for sale item)
 + has_one main_feed
 + has_one watchlist_feed
 + has_one shop (shop_id, shop)
@@ -36,12 +38,12 @@
 + will have photos (frontend)
 + accepting offers? (offers boolean)
 
-+ index on Name
++ index on Name, offer_id, watcher_id, seller_id
 + uniqueness: Name
 
 + has_many offers (offer_id)
 + has_many watchers (watcher_id, user)
-+ has_one seller (seller_id, user)
++ belongs_to an owner (seller_id, user)
 
 ## Shop table
 
@@ -54,10 +56,10 @@
 | created_at      | datetime | not null                      |
 | updated_at      | datetime | not null                      |
 
-+ index on Name
++ index on Name, for_sale_post_id, reviewer_id, message_id
 + unqieness: Name
 
-+ has_many for_sale_posts (for_sale_post_id, for sale post)
++ has_many for_sale_posts (for_sale_post_id, for sale post), through a seller (owner_id, user)
 + has_many reviews (review_id, review)
 + has_many messages (message_id, message)
 
@@ -70,7 +72,9 @@
 | created_at       | datetime | not null                     |
 | updated_at       | datetime | not null                     |
 
-+ 
++ index on for_sale_post_id
+
++ belongs to a ---- through a for sale item (for_sale_post_id)
 
 ## messages table
 
@@ -79,10 +83,15 @@
 | title            | string   | not null, index              |
 | message          | text     | not null                     |
 | for_sale_post_id | integer  | not null, index, foreign key |
+| buyer_id         | integer  | not null, index, foreign key |
+| seller_id        | integer  | not null, index, foreign key |
 | created_at       | datetime | not null                     |
 | updated_at       | datetime | not null                     |
 
-+ 
++ index on title
+
++ has_one buyer (buyer_id, user)
++ belongs_to a seller (seller_id, user), through a for sale item (for_sale_post_id)
 
 ## reviews table
 
@@ -92,8 +101,13 @@
 | message          | text     | not null                     |
 | for_sale_post_id | integer  | not null, index, foreign key |
 | review_id        | integer  | not null, index, foreign key |
+| shop_id          | integer  | not null, index, foreign key |
 | created_at       | datetime | not null                     |
 | updated_at       | datetime | not null                     |
+
++ index on title, for_sale_post_id, review_id, shop_id
+
++ belongs_to a seller through a sold item (for_sale_post_id, for sale post)
 
 ## cart table 
 
@@ -107,4 +121,4 @@
 + index on item_id, buyer_id
 
 + has_many items (item_id, for sale posts)
-+ has_one buyer (buyer_id, user)
++ belongs_to a buyer (buyer_id, user)
